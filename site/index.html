@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE BBQ GARDEN in HIROSHIMA｜デザイン案 3種</title>
+<meta name="description" content="THE BBQ GARDEN in HIROSHIMA サイトリニューアル デザイン案 3種の比較ページ">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;
+    background:#12100e;color:#f4ede0;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header{text-align:center;padding:70px 0 40px}
+  .kick{font-size:12px;letter-spacing:.35em;color:#ffb020;font-weight:700}
+  h1{font-size:clamp(28px,5vw,46px);font-weight:900;margin:14px 0 10px;
+    background:linear-gradient(180deg,#fff2df,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{color:#b8ad9a;max-width:600px;margin:0 auto;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:20px 0 70px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr;max-width:440px;margin:0 auto}}
+  .card{border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.1);
+    background:#1c1813;transition:.35s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-8px);box-shadow:0 26px 60px rgba(0,0,0,.5);border-color:rgba(255,138,0,.4)}
+  .thumb{height:200px;position:relative;display:grid;place-items:center;overflow:hidden}
+  .t1{background:radial-gradient(ellipse at 50% 120%,#5a2a08,#1a0e05)}
+  .t2{background:linear-gradient(160deg,#2bc4d8,#0f7a93)}
+  .t3{background:linear-gradient(180deg,#ffd93b,#ff3b30)}
+  .thumb .big{font-size:80px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.4));animation:fl 5s ease-in-out infinite}
+  @keyframes fl{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+  .thumb .tag{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);
+    padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700}
+  .body{padding:24px;flex:1;display:flex;flex-direction:column}
+  .body h2{font-size:21px;font-weight:900;margin-bottom:6px}
+  .body .desc{font-size:14px;color:#b8ad9a;flex:1}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+  .tags span{font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;background:rgba(255,176,32,.12);color:#ffb020}
+  .go{margin-top:6px;text-align:center;font-weight:800;padding:14px;border-radius:40px;
+    background:linear-gradient(135deg,#ff5a1f,#ffb020);color:#1a0d04;transition:.25s}
+  .card:hover .go{transform:scale(1.02)}
+  footer{text-align:center;padding:30px 0 60px;color:#7d7364;font-size:12px}
+  footer .disc{max-width:640px;margin:0 auto;opacity:.7;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kick">THE BBQ GARDEN in HIROSHIMA</div>
+    <h1>サイトデザイン案 3種</h1>
+    <p>既存サイトの内容をベースに、より「リアル・動きのある・美味しそう・便利そう」を追求した3つの方向性を制作しました。カードをタップして各デザインをご覧ください。</p>
+  </header>
+  <div class="grid">
+    <a class="card" href="design1/index.html">
+      <div class="thumb t1"><div class="tag">Design 1</div><div class="big">🔥</div></div>
+      <div class="body">
+        <h2>炎のグリル</h2>
+        <p class="desc">ダークでシネマティック。立ちのぼる炎・火の粉・湯気のアニメーションで、"美味しそう"を五感に訴える没入型デザイン。</p>
+        <div class="tags"><span>ダーク</span><span>火の粉演出</span><span>高級感</span></div>
+        <div class="go">このデザインを見る →</div>
+      </div>
+    </a>
+    <a class="card" href="design2/index.html">
+      <div class="thumb t2"><div class="tag">Design 2</div><div class="big">🏞</div></div>
+      <div class="body">
+        <h2>リバーサイド予約</h2>
+        <p class="desc">明るく爽やかな川辺のトーン。予約フロー・料金・スティッキー予約バーで"便利そう"を最優先にした集客特化デザイン。</p>
+        <div class="tags"><span>明るい</span><span>予約導線</span><span>スマホ最適</span></div>
+        <div class="go">このデザインを見る →</div>
+      </div>
+    </a>
+    <a class="card" href="design3/index.html">
+      <div class="thumb t3"><div class="tag">Design 3</div><div class="big">🎉</div></div>
+      <div class="body">
+        <h2>ポップ屋台</h2>
+        <p class="desc">元気でカラフル、食欲全開。弾むアニメーションと大きな食材ビジュアルで、家族・グループの"わくわく"を掻き立てるデザイン。</p>
+        <div class="tags"><span>ポップ</span><span>にぎやか</span><span>ファミリー向け</span></div>
+        <div class="go">このデザインを見る →</div>
+      </div>
+    </a>
+  </div>
+  <footer>
+    <p class="disc">※各ページは公開情報をもとに制作したデザイン案です。料金・営業時間・メニュー等は変更される場合があります。実際のご予約・最新情報は公式予約ページをご確認ください。<br>© THE BBQ GARDEN in HIROSHIMA｜広島市中央公園 HiroPa</p>
+  </footer>
+</div>
+</body>
+</html>

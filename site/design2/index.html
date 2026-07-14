@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE BBQ GARDEN in HIROSHIMA｜手ぶらで、川沿いBBQ</title>
+<meta name="description" content="広島市中央公園 HiroPa。手ぶらでOK・雨でも安心の屋内エリア。かんたんWEB予約で川沿いの都市型BBQへ。">
+<style>
+  :root{
+    --river:#1a9bb8; --river-d:#0f7a93; --leaf:#63b34d; --leaf-d:#4a9636;
+    --sun:#ffb524; --coral:#ff6b4a; --ink:#12313a; --ink2:#4a6670;
+    --sky:#eefbfd; --sky2:#f6fff5; --card:#ffffff; --line:#e2eef1;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;color:var(--ink);
+    background:var(--sky);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--sun)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  .round{font-family:'Hiragino Maru Gothic ProN','Yu Gothic',sans-serif}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;
+    justify-content:space-between;padding:14px 28px;transition:.35s;background:transparent}
+  nav.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);
+    box-shadow:0 6px 26px rgba(20,90,110,.12);padding:10px 28px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;color:var(--ink)}
+  .logo .dot{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-size:18px;
+    background:linear-gradient(135deg,var(--leaf),var(--river));box-shadow:0 6px 16px rgba(26,155,184,.4)}
+  nav:not(.scrolled) .logo{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+  .navlinks{display:flex;gap:24px;font-size:14px;font-weight:700}
+  .navlinks a{transition:.2s;opacity:.9}
+  nav:not(.scrolled) .navlinks a{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+  .navlinks a:hover{color:var(--sun);opacity:1}
+  .nav-book{background:linear-gradient(135deg,var(--coral),var(--sun));color:#fff;font-weight:800;
+    padding:11px 24px;border-radius:40px;font-size:14px;box-shadow:0 8px 22px rgba(255,107,74,.4);transition:.3s}
+  .nav-book:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,107,74,.55)}
+  @media(max-width:860px){.navlinks{display:none}}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;
+    background:linear-gradient(160deg,#2bc4d8 0%,var(--river) 40%,var(--river-d) 100%)}
+  .hero::after{content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 80% 20%,rgba(255,181,36,.35),transparent 45%)}
+  /* water shimmer */
+  .waves{position:absolute;bottom:0;left:0;right:0;height:180px;z-index:1;overflow:hidden}
+  .waves svg{position:absolute;bottom:0;width:200%;height:100%}
+  .w1{animation:wv 9s linear infinite;opacity:.6}
+  .w2{animation:wv 6s linear infinite reverse;opacity:.4}
+  @keyframes wv{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  /* floating blobs */
+  .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;z-index:1;animation:bob 7s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(8deg)}}
+
+  .hero-inner{position:relative;z-index:5;width:100%;display:grid;grid-template-columns:1.05fr .95fr;
+    gap:40px;align-items:center;padding-top:70px}
+  .hbadge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.2);
+    border:1px solid rgba(255,255,255,.5);color:#fff;padding:8px 18px;border-radius:30px;
+    font-size:13px;font-weight:700;backdrop-filter:blur(6px);margin-bottom:22px;
+    opacity:0;animation:up .8s .1s forwards}
+  .hero h1{color:#fff;font-size:clamp(34px,6.5vw,66px);font-weight:900;line-height:1.08;
+    letter-spacing:.01em;text-shadow:0 6px 30px rgba(8,60,72,.4);opacity:0;animation:up .9s .25s forwards}
+  .hero h1 em{font-style:normal;color:var(--sun)}
+  .hero .lead{color:rgba(255,255,255,.95);font-size:clamp(15px,2vw,18px);margin-top:20px;
+    max-width:520px;text-shadow:0 2px 14px rgba(8,60,72,.35);opacity:0;animation:up .9s .4s forwards}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px;opacity:0;animation:up .9s .55s forwards}
+  .btn-p{background:linear-gradient(135deg,var(--coral),var(--sun));color:#fff;font-weight:800;font-size:16px;
+    padding:16px 32px;border-radius:50px;box-shadow:0 12px 30px rgba(255,107,74,.5);transition:.3s;position:relative;overflow:hidden}
+  .btn-p:hover{transform:translateY(-3px) scale(1.03)}
+  .btn-w{background:#fff;color:var(--river-d);font-weight:800;font-size:16px;padding:16px 30px;
+    border-radius:50px;transition:.3s;box-shadow:0 10px 26px rgba(8,60,72,.2)}
+  .btn-w:hover{transform:translateY(-3px)}
+  @keyframes up{to{opacity:1;transform:translateY(0)}}
+  .hbadge,.hero h1,.hero .lead,.hero-cta{transform:translateY(26px)}
+
+  /* hero visual card stack */
+  .hero-visual{position:relative;height:440px;opacity:0;animation:up 1s .5s forwards}
+  .fcard{position:absolute;background:#fff;border-radius:22px;padding:18px;
+    box-shadow:0 26px 60px rgba(8,60,72,.3);width:210px}
+  .fcard .em{font-size:60px;text-align:center;display:block;line-height:1.4;
+    background:linear-gradient(160deg,var(--sky),#fff);border-radius:16px;padding:14px 0}
+  .fcard .nm{font-weight:800;margin-top:12px;font-size:15px}
+  .fcard .pr{color:var(--coral);font-weight:900;font-size:14px}
+  .fc1{top:10px;left:20px;animation:bob 6s ease-in-out infinite;z-index:3}
+  .fc2{top:120px;right:0;animation:bob 6s ease-in-out .8s infinite;z-index:2}
+  .fc3{bottom:0;left:60px;animation:bob 6.5s ease-in-out 1.4s infinite;z-index:1}
+  @media(max-width:860px){.hero-inner{grid-template-columns:1fr}.hero-visual{display:none}}
+
+  /* trust bar */
+  .trust{background:#fff;position:relative;z-index:6;margin-top:-1px}
+  .trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:26px 24px}
+  .trust .t{text-align:center;padding:10px;border-right:1px solid var(--line)}
+  .trust .t:last-child{border:0}
+  .trust .t b{display:block;font-size:26px;font-weight:900;color:var(--river);line-height:1.2}
+  .trust .t span{font-size:13px;color:var(--ink2);font-weight:700}
+  @media(max-width:640px){.trust .wrap{grid-template-columns:1fr 1fr}.trust .t:nth-child(2){border-right:0}}
+
+  /* sections */
+  section{padding:90px 0}
+  .lbl{display:inline-block;font-size:12px;letter-spacing:.25em;font-weight:800;color:var(--river);
+    background:var(--sky);padding:6px 16px;border-radius:20px;margin-bottom:16px}
+  .stitle{font-size:clamp(26px,4.5vw,42px);font-weight:900;line-height:1.2;margin-bottom:14px}
+  .stitle em{font-style:normal;color:var(--coral)}
+  .sdesc{color:var(--ink2);font-size:16px;max-width:600px}
+  .reveal{opacity:0;transform:translateY(36px);transition:.85s cubic-bezier(.2,.7,.2,1)}
+  .reveal.on{opacity:1;transform:none}
+  .center{text-align:center}.center .sdesc{margin:0 auto}
+
+  /* features */
+  .fbg{background:linear-gradient(180deg,#fff,var(--sky2))}
+  .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px}
+  .fitem{background:var(--card);border-radius:22px;padding:30px 24px;border:1px solid var(--line);
+    transition:.35s;text-align:center}
+  .fitem:hover{transform:translateY(-8px);box-shadow:0 20px 44px rgba(26,155,184,.18);border-color:transparent}
+  .fitem .ic{width:66px;height:66px;margin:0 auto 16px;border-radius:20px;display:grid;place-items:center;font-size:32px;
+    background:linear-gradient(135deg,var(--sky),#fff);box-shadow:inset 0 0 0 1px var(--line)}
+  .fitem:hover .ic{animation:pop .5s}
+  @keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.18) rotate(-6deg)}}
+  .fitem h3{font-size:18px;font-weight:800;margin-bottom:6px}
+  .fitem p{font-size:13.5px;color:var(--ink2)}
+  @media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}}
+
+  /* booking steps — the convenience story */
+  .book-sec{background:linear-gradient(160deg,var(--leaf),var(--river-d));color:#fff;position:relative;overflow:hidden}
+  .book-sec .lbl{background:rgba(255,255,255,.2);color:#fff}
+  .book-sec .sdesc{color:rgba(255,255,255,.9)}
+  .bsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+  .bstep{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;
+    padding:26px 20px;backdrop-filter:blur(6px);position:relative;transition:.35s}
+  .bstep:hover{background:rgba(255,255,255,.2);transform:translateY(-6px)}
+  .bstep .n{font-size:13px;font-weight:800;letter-spacing:.2em;opacity:.8}
+  .bstep .bic{font-size:42px;margin:10px 0 12px;display:block}
+  .bstep h4{font-size:17px;font-weight:800;margin-bottom:6px}
+  .bstep p{font-size:13px;color:rgba(255,255,255,.88)}
+  .bstep .arrow{position:absolute;right:-14px;top:50%;transform:translateY(-50%);font-size:22px;color:rgba(255,255,255,.6);z-index:2}
+  .bstep:last-child .arrow{display:none}
+  @media(max-width:860px){.bsteps{grid-template-columns:1fr 1fr}.bstep .arrow{display:none}}
+
+  /* menu */
+  .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  .mcard{background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line);transition:.35s}
+  .mcard:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(20,90,110,.18)}
+  .mtop{height:150px;display:grid;place-items:center;font-size:70px;position:relative;overflow:hidden;
+    background:linear-gradient(160deg,#fff4e2,#ffe9d6)}
+  .mcard:nth-child(3n+2) .mtop{background:linear-gradient(160deg,#e6f7ee,#d6f0e0)}
+  .mcard:nth-child(3n) .mtop{background:linear-gradient(160deg,#e3f6fb,#d2eef6)}
+  .mtop .steam{position:absolute;top:14px;left:50%;width:8px;height:40px;border-radius:8px;
+    background:rgba(255,255,255,.7);filter:blur(4px);animation:steam 3s ease-in-out infinite}
+  @keyframes steam{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}40%{opacity:.7}100%{opacity:0;transform:translate(-50%,-30px) scale(1.4)}}
+  .mtop span{position:relative;z-index:2;transition:.4s}
+  .mcard:hover .mtop span{transform:scale(1.14) rotate(-5deg)}
+  .mbody{padding:20px 22px}
+  .mbody h4{font-size:17px;font-weight:800}
+  .mbody p{font-size:13px;color:var(--ink2);margin-top:5px}
+  @media(max-width:860px){.mgrid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.mgrid{grid-template-columns:1fr}}
+
+  /* pricing */
+  .pbg{background:linear-gradient(180deg,var(--sky2),#fff)}
+  .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  .pcard{background:#fff;border:2px solid var(--line);border-radius:24px;padding:34px 28px;transition:.35s;position:relative}
+  .pcard:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(20,90,110,.16)}
+  .pcard.feat{border-color:var(--coral);box-shadow:0 20px 44px rgba(255,107,74,.2)}
+  .pcard.feat::before{content:'いちばん人気';position:absolute;top:-14px;left:28px;
+    background:linear-gradient(135deg,var(--coral),var(--sun));color:#fff;font-weight:800;font-size:12px;
+    padding:6px 16px;border-radius:20px}
+  .pname{font-weight:800;font-size:16px;color:var(--river)}
+  .pprice{font-size:42px;font-weight:900;margin:10px 0;color:var(--ink)}
+  .pprice small{font-size:15px;color:var(--ink2);font-weight:700}
+  .pcard ul{list-style:none;margin-top:16px}
+  .pcard li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .pcard li::before{content:'✓';color:var(--leaf-d);font-weight:900}
+  @media(max-width:860px){.pgrid{grid-template-columns:1fr}}
+
+  /* access */
+  .agrid{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:44px}
+  .map-card{background:linear-gradient(160deg,#d9f0f6,#c3e6f0);border-radius:24px;min-height:320px;
+    position:relative;overflow:hidden;border:1px solid var(--line);display:grid;place-items:center}
+  .map-card .pin{font-size:56px;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(8,60,72,.3))}
+  .map-card .river-line{position:absolute;top:0;bottom:0;left:60%;width:40px;transform:rotate(12deg);
+    background:linear-gradient(180deg,rgba(26,155,184,.4),rgba(26,155,184,.2))}
+  .map-card .park{position:absolute;bottom:20px;left:20px;background:rgba(255,255,255,.85);
+    padding:8px 16px;border-radius:14px;font-size:13px;font-weight:800;color:var(--ink)}
+  .info-card{background:#fff;border-radius:24px;border:1px solid var(--line);padding:32px}
+  .info-card h3{font-size:19px;font-weight:800;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+  .irow{display:flex;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .irow .k{width:110px;color:var(--river);font-weight:800;flex-shrink:0}
+  .irow .v{color:var(--ink)}
+  @media(max-width:860px){.agrid{grid-template-columns:1fr}}
+
+  /* final CTA */
+  .final{background:linear-gradient(135deg,var(--coral),var(--sun));text-align:center;color:#fff}
+  .final h2{font-size:clamp(28px,5.5vw,50px);font-weight:900;text-shadow:0 4px 20px rgba(180,50,20,.3)}
+  .final p{margin:16px 0 30px;font-size:16px;opacity:.95}
+  .final .btn-w{color:var(--coral)}
+  .phone{margin-top:24px;font-size:15px;font-weight:700}
+  .phone a{font-size:28px;font-weight:900;display:block;margin-top:4px}
+
+  footer{background:var(--ink);color:#cfe2e7;padding:44px 0;text-align:center;font-size:13px}
+  .flinks{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-bottom:16px;font-weight:700}
+  .disc{max-width:660px;margin:14px auto 0;font-size:11px;opacity:.55;line-height:1.6}
+
+  /* sticky mobile book bar */
+  .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;
+    background:rgba(255,255,255,.96);backdrop-filter:blur(12px);box-shadow:0 -6px 24px rgba(8,60,72,.15);
+    padding:10px 16px;gap:10px;align-items:center;justify-content:space-between}
+  .stickybar .txt{font-size:12px;font-weight:800;color:var(--ink)}
+  .stickybar .txt b{color:var(--coral)}
+  .stickybar a{background:linear-gradient(135deg,var(--coral),var(--sun));color:#fff;font-weight:800;
+    padding:12px 22px;border-radius:40px;font-size:14px;flex-shrink:0}
+  @media(max-width:860px){.stickybar{display:flex}body{padding-bottom:66px}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo"><span class="dot">🍖</span> THE BBQ GARDEN</div>
+  <div class="navlinks">
+    <a href="#feature">特徴</a><a href="#flow">予約の流れ</a><a href="#menu">メニュー</a><a href="#price">料金</a><a href="#access">アクセス</a>
+  </div>
+  <a href="#book" class="nav-book">かんたんWEB予約</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="blob" style="width:120px;height:120px;background:var(--sun);top:18%;left:8%"></div>
+  <div class="blob" style="width:80px;height:80px;background:#fff;top:60%;left:14%;animation-delay:1s"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <span class="hbadge">🏞 広島市中央公園 HiroPa 内</span>
+      <h1>手ぶらで、<br><em>川沿い</em>BBQ。</h1>
+      <p class="lead">広島のど真ん中で楽しむ、都市型バーベキュー。食材も器具もぜんぶお任せ。雨でも安心の屋内エリアで、いつでも最高の一日を。</p>
+      <div class="hero-cta">
+        <a href="#book" class="btn-p">📅 かんたんWEB予約</a>
+        <a href="#flow" class="btn-w">予約の流れを見る</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="fcard fc1"><span class="em">🥩</span><div class="nm">味付けカルビ</div><div class="pr">食材セット ¥1,800〜</div></div>
+      <div class="fcard fc2"><span class="em">🍺</span><div class="nm">アルコール飲み放題</div><div class="pr">¥1,700</div></div>
+      <div class="fcard fc3"><span class="em">🍤</span><div class="nm">海老・ソーセージ</div><div class="pr">手ぶらでOK</div></div>
+    </div>
+  </div>
+  <div class="waves">
+    <svg class="w1" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0,50 C150,90 350,10 600,50 C850,90 1050,10 1200,50 L1200,100 L0,100 Z" fill="#eefbfd"/></svg>
+    <svg class="w2" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0,60 C200,20 400,90 600,60 C800,30 1000,90 1200,60 L1200,100 L0,100 Z" fill="#eefbfd" opacity="0.7"/></svg>
+  </div>
+</header>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <div class="wrap">
+    <div class="t"><b>手ぶら</b><span>準備も片付けも不要</span></div>
+    <div class="t"><b>雨OK</b><span>屋内テーブルグリル</span></div>
+    <div class="t"><b>2名〜</b><span>少人数から予約可</span></div>
+    <div class="t"><b>持込◎</b><span>食材・ドリンク自由</span></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="feature" class="fbg">
+  <div class="wrap center">
+    <div class="reveal"><span class="lbl">FEATURE</span>
+    <h2 class="stitle">こんなに、<em>らくちん</em>。</h2>
+    <p class="sdesc">面倒はぜんぶ、こちらへ。あなたは焼いて、味わうだけ。</p></div>
+    <div class="fgrid">
+      <div class="fitem reveal"><div class="ic">🙌</div><h3>手ぶらでOK</h3><p>食材・器具・調味料まで完備。荷物ゼロで来場できます。</p></div>
+      <div class="fitem reveal" style="transition-delay:.08s"><div class="ic">☔</div><h3>雨でも安心</h3><p>県内でも希少な屋内テーブル式ガスグリル。天候知らず。</p></div>
+      <div class="fitem reveal" style="transition-delay:.16s"><div class="ic">🌉</div><h3>川沿い絶景</h3><p>都心を流れる川を望むテラス。開放感がごちそう。</p></div>
+      <div class="fitem reveal" style="transition-delay:.24s"><div class="ic">💳</div><h3>予約かんたん</h3><p>WEBで日時を選ぶだけ。事前決済で当日スムーズ。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING FLOW -->
+<section id="flow" class="book-sec">
+  <div class="wrap center">
+    <div class="reveal"><span class="lbl">RESERVATION</span>
+    <h2 class="stitle" style="color:#fff">予約は、<em style="color:var(--sun)">4ステップ</em>で完了。</h2>
+    <p class="sdesc">スマホひとつで、あっという間。当日は手ぶらで向かうだけ。</p></div>
+    <div class="bsteps">
+      <div class="bstep reveal"><div class="n">STEP 01</div><span class="bic">📱</span><h4>WEBで予約</h4><p>希望の日時・人数を選択。2名様から受付。<span class="arrow">➜</span></p></div>
+      <div class="bstep reveal" style="transition-delay:.1s"><div class="n">STEP 02</div><span class="bic">💳</span><h4>事前決済</h4><p>コンビニ・クレカ・Peasy対応。当日現金もOK。<span class="arrow">➜</span></p></div>
+      <div class="bstep reveal" style="transition-delay:.2s"><div class="n">STEP 03</div><span class="bic">🚶</span><h4>手ぶらで来場</h4><p>食材も器具もお任せ。身ひとつでどうぞ。<span class="arrow">➜</span></p></div>
+      <div class="bstep reveal" style="transition-delay:.3s"><div class="n">STEP 04</div><span class="bic">🔥</span><h4>焼くだけ！</h4><p>スタッフが準備。あとは楽しむだけ。</p></div>
+    </div>
+    <div class="center" style="margin-top:40px"><a href="#book" class="btn-w reveal" style="color:var(--river-d)">📅 今すぐ予約する</a></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="wrap center">
+    <div class="reveal"><span class="lbl">MENU</span>
+    <h2 class="stitle">選べる、<em>食材セット</em>。</h2>
+    <p class="sdesc">予約食材セット ¥1,800〜。厳選のお肉と海の幸をたっぷりと。</p></div>
+    <div class="mgrid">
+      <div class="mcard reveal"><div class="mtop"><div class="steam"></div><span>🥩</span></div><div class="mbody"><h4>味付けカルビ</h4><p>秘伝ダレが染みた看板メニュー。ごはんが進む一皿。</p></div></div>
+      <div class="mcard reveal" style="transition-delay:.05s"><div class="mtop"><div class="steam"></div><span>🍖</span></div><div class="mbody"><h4>豚肩ロース</h4><p>肉厚ジューシー。噛むほど旨みがあふれます。</p></div></div>
+      <div class="mcard reveal" style="transition-delay:.1s"><div class="mtop"><div class="steam"></div><span>🍗</span></div><div class="mbody"><h4>鶏もも</h4><p>皮パリッ、中ふっくら。塩でもタレでも美味。</p></div></div>
+      <div class="mcard reveal"><div class="mtop"><div class="steam"></div><span>🌭</span></div><div class="mbody"><h4>あらびきソーセージ</h4><p>パリッと弾ける食感。肉汁がじゅわり。</p></div></div>
+      <div class="mcard reveal" style="transition-delay:.05s"><div class="mtop"><div class="steam"></div><span>🍤</span></div><div class="mbody"><h4>海老</h4><p>プリプリ食感。香ばしく焼けば海の香り。</p></div></div>
+      <div class="mcard reveal" style="transition-delay:.1s"><div class="mtop"><div class="steam"></div><span>🍙</span></div><div class="mbody"><h4>焼きおにぎり＆枝豆</h4><p>締めの定番。香ばしい醤油がたまらない。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="price" class="pbg">
+  <div class="wrap center">
+    <div class="reveal"><span class="lbl">PRICE</span>
+    <h2 class="stitle">明朗、<em>わかりやすい料金</em>。</h2>
+    <p class="sdesc">施設利用料＋お好みで食材セット・飲み放題を。</p></div>
+    <div class="pgrid" style="text-align:left">
+      <div class="pcard reveal">
+        <div class="pname">施設利用料</div>
+        <div class="pprice">¥900<small>〜 / 大人</small></div>
+        <ul><li>平日 大人¥900 / 小学生¥500</li><li>土日祝・お盆 大人¥1,000</li><li>器具・調味料込み</li><li>2名様〜予約OK</li></ul>
+      </div>
+      <div class="pcard feat reveal" style="transition-delay:.1s">
+        <div class="pname">予約食材セット</div>
+        <div class="pprice">¥1,800<small>〜 / 名</small></div>
+        <ul><li>カルビ・豚肩ロース・鶏もも</li><li>ソーセージ・海老</li><li>焼きおにぎり・枝豆</li><li>手ぶらで来場OK</li></ul>
+      </div>
+      <div class="pcard reveal" style="transition-delay:.2s">
+        <div class="pname">飲み放題</div>
+        <div class="pprice">¥1,700<small> / アルコール</small></div>
+        <ul><li>アルコール飲み放題 ¥1,700</li><li>ソフトドリンク ¥500</li><li>ドリンク持ち込みOK</li><li>川風とともに乾杯</li></ul>
+      </div>
+    </div>
+    <p class="sdesc center" style="margin:24px auto 0;font-size:13px">※料金は税込目安です。最新の内容・空き状況はWEB予約ページをご確認ください。</p>
+  </div>
+</section>
+
+<!-- ACCESS -->
+<section id="access">
+  <div class="wrap">
+    <div class="reveal center"><span class="lbl">ACCESS</span>
+    <h2 class="stitle">アクセス・店舗情報</h2></div>
+    <div class="agrid">
+      <div class="map-card reveal">
+        <div class="river-line"></div>
+        <div class="pin">📍</div>
+        <div class="park">広島市中央公園 HiroPa</div>
+      </div>
+      <div class="info-card reveal" style="transition-delay:.1s">
+        <h3>🏠 店舗情報</h3>
+        <div class="irow"><div class="k">住所</div><div class="v">〒730-0011 広島県広島市中区基町15番地 広島市中央公園</div></div>
+        <div class="irow"><div class="k">電車</div><div class="v">広島電鉄「原爆ドーム前」電停 徒歩約8分</div></div>
+        <div class="irow"><div class="k">アストラム</div><div class="v">「県庁前」駅 徒歩約10分</div></div>
+        <div class="irow"><div class="k">TEL</div><div class="v">080-4894-2411</div></div>
+        <div class="irow"><div class="k">営業</div><div class="v">平日 12:00–15:30 / 18:30–22:00<br>土日祝 11:00〜 3部制（〜21:45）</div></div>
+        <div class="irow"><div class="k">冬季</div><div class="v">冬季休業予定（12〜2月）</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="book" class="final">
+  <div class="wrap">
+    <h2 class="reveal">さあ、川辺で乾杯しよう。</h2>
+    <p class="reveal">ご予約はWEBから。当日の空席のご相談もお気軽にどうぞ。</p>
+    <div class="hero-cta reveal" style="justify-content:center;animation:none;opacity:1;transform:none">
+      <a href="#" class="btn-w">📅 WEBで予約する</a>
+      <a href="tel:08048942411" class="btn-p" style="background:rgba(255,255,255,.25)">📞 電話する</a>
+    </div>
+    <div class="phone reveal">お電話でのご予約・お問い合わせ<a href="tel:08048942411">080-4894-2411</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="flinks"><a href="#feature">特徴</a><a href="#flow">予約の流れ</a><a href="#menu">メニュー</a><a href="#price">料金</a><a href="#access">アクセス</a></div>
+    <div>THE BBQ GARDEN in HIROSHIMA｜広島市中央公園 HiroPa</div>
+    <div style="margin-top:6px">© THE BBQ GARDEN in HIROSHIMA</div>
+    <p class="disc">※本ページは掲載情報をもとに制作したデザイン案です。料金・営業時間・メニュー等は変更される場合があります。ご予約・最新情報は公式予約ページをご確認ください。</p>
+  </div>
+</footer>
+
+<div class="stickybar">
+  <div class="txt">手ぶらで川沿いBBQ<br><b>¥1,800〜 食材セット</b></div>
+  <a href="#book">かんたんWEB予約</a>
+</div>
+
+<script>
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
